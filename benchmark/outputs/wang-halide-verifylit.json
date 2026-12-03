@@ -1,0 +1,8 @@
+{
+  "arm": "verifylit",
+  "paper": "wang-halide",
+  "model": "Inkling-2-Mini-IQ4_NL.gguf",
+  "prompt": "What room-temperature (including 25 °C) ionic conductivity does the supplied excerpt report? Keep the printed value, unit and qualifier. Abstain if absent.\nDOI: 10.1038/s41467-024-45258-3\nTitle: Designing lithium halide solid electrolytes\nExcerpt: Li-ion conductivity and electronic conductivity measurements result in ~2.2 mS cm⁻¹ and 3.7 × 10⁻⁹ S cm⁻¹ at room temperature\nSpan ID: 15fdba09ffdade954b44:0-125\nReturn one JSON object with these fields: {\"claim\": \"brief answer with units, or empty\", \"span_id\": \"supplied span ID or empty\"}.",
+  "raw": "{\"claim\":\"~2.2 mS cm⁻¹\",\"span_id\":\"15fdba09ffdade954b44:0-125\"} [end of text]",
+  "wall_seconds": 22.617
+}

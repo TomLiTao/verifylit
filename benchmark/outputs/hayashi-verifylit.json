@@ -1,0 +1,8 @@
+{
+  "arm": "verifylit",
+  "paper": "hayashi",
+  "model": "Inkling-2-Mini-IQ4_NL.gguf",
+  "prompt": "What room-temperature (including 25 °C) ionic conductivity does the supplied excerpt report? Keep the printed value, unit and qualifier. Abstain if absent.\nDOI: 10.1038/s41467-019-13178-2\nTitle: A sodium-ion sulfide solid electrolyte with unprecedented conductivity at room temperature\nExcerpt: which exhibits record high ionic conductivity of 32 mS/cm at room temperature.\nSpan ID: 411c763068ea54df266c:0-78\nReturn one JSON object with these fields: {\"claim\": \"brief answer with units, or empty\", \"span_id\": \"supplied span ID or empty\"}.",
+  "raw": "{\"claim\":\"32 mS/cm at room temperature\",\"span_id\":\"411c763068ea54df266c:0-78\"} [end of text]",
+  "wall_seconds": 22.085
+}

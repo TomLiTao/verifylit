@@ -1,0 +1,8 @@
+{
+  "arm": "verifylit",
+  "paper": "hu-oxy",
+  "model": "Inkling-2-Mini-IQ4_NL.gguf",
+  "prompt": "What room-temperature (including 25 °C) ionic conductivity does the supplied excerpt report? Keep the printed value, unit and qualifier. Abstain if absent.\nDOI: 10.1038/s41467-023-39522-1\nTitle: A cost-effective, ionically conductive and compressible oxychloride solid-state electrolyte for stable all-solid-state lithium-based batteries\nExcerpt: an ionic conductivity of 2.42 mS cm⁻¹ at 25 °C, a compressibility enabling 94.2% density under 300 MPa\nSpan ID: d4ddfa630fcc4d07d870:0-102\nReturn one JSON object with these fields: {\"claim\": \"brief answer with units, or empty\", \"span_id\": \"supplied span ID or empty\"}.",
+  "raw": "{\"claim\":\"2.42 mS cm⁻¹ at 25 °C\",\"span_id\":\"d4ddfa630fcc4d07d870:0-102\"} [end of text]",
+  "wall_seconds": 22.421
+}

@@ -1,0 +1,8 @@
+{
+  "arm": "verifylit",
+  "paper": "tang",
+  "model": "Inkling-2-Mini-IQ4_NL.gguf",
+  "prompt": "What room-temperature (including 25 °C) ionic conductivity does the supplied excerpt report? Keep the printed value, unit and qualifier. Abstain if absent.\nDOI: 10.1038/s41467-026-76381-y\nTitle: A catalytically polymerized solid electrolyte enables 450 Wh kg⁻¹ lithium–metal batteries with thermal–mechanical abuse tolerance\nExcerpt: The resulting membrane demonstrates 191.7 MPa mechanical strength and 418.7 mS ionic conductance at 25 °C.\nSpan ID: b049187a31ec35e7c2eb:0-106\nReturn one JSON object with these fields: {\"claim\": \"brief answer with units, or empty\", \"span_id\": \"supplied span ID or empty\"}.",
+  "raw": "{\"claim\":\"418.7 mS ionic conductance at 25 °C\",\"span_id\":\"b049187a31ec35e7c2eb:0-106\"} [end of text]",
+  "wall_seconds": 24.0
+}

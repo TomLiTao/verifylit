@@ -1,0 +1,59 @@
+--- before/tests/test_pipeline.py
++++ after/tests/test_pipeline.py
+@@ -1,10 +1,11 @@
+ import json
+ import socket
+ 
++import httpx
+ import pytest
+ from typer.testing import CliRunner
+ 
+-from verifylit import indexer, pipeline, verifier
++from verifylit import fetchers, indexer, pipeline, verifier
+ from verifylit.cli import app
+ from verifylit.storage import SPAN_QUERY, database, put_paper, quote
+ 
+@@ -34,6 +35,43 @@
+     assert result["decision"] == "rejected" and result["status"] == "flagged"
+     assert "rejected" in runner.invoke(app, ["review", path, "--list"]).output
+     assert runner.invoke(app, ["index", path]).exit_code == 0
++
++
++def test_cli_flags_crossref_year_mismatch(tmp_path, monkeypatch):
++    http = httpx.Client(
++        transport=httpx.MockTransport(
++            lambda _: httpx.Response(
++                200,
++                json={
++                    "message": {
++                        "DOI": "10.1234/test",
++                        "title": ["Correct"],
++                        "published": {"date-parts": [[2021]]},
++                    }
++                },
++            )
++        )
++    )
++    monkeypatch.setattr(fetchers, "client", lambda: http)
++    raw = b"<article><body><p>Frequency was 5 Hz.</p></body></article>"
++    with database(tmp_path, create=True) as db:
++        put_paper(
++            db,
++            {"doi": "10.1234/test", "url": "https://example.org", "title": "Correct", "year": 2020},
++            "xml",
++            raw,
++            "fixture",
++        )
++        indexer.index(db)
++        sid = db.execute("SELECT id FROM spans").fetchone()[0]
++        pipeline.extract(db, "What rate?", {"items": [{"span_id": sid, "claim": "5 Hz"}]})
++
++    runner = CliRunner()
++    assert runner.invoke(app, ["verify", str(tmp_path)]).exit_code == 0
++    result = runner.invoke(app, ["review", str(tmp_path), "--list"])
++    assert result.exit_code == 0
++    assert "FLAGGED" in result.output
++    assert "bibliography: mismatch" in result.output
+ 
+ 
+ def test_unicode_tables_and_bounds(tmp_path):

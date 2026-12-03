@@ -1,0 +1,26 @@
+Development regression sessions
+
+1. Unit parser regression (`docs/development/unit-parser.diff`)
+
+$ pytest -q tests/test_verifier.py
+Before the correction:
+FAILED test_flags_changed_quantity[2 mol/L-2 cd]
+FAILED test_flags_changed_quantity[4.8 W/mK-4.8 W]
+FAILED test_flags_changed_quantity[18 furlongs-18 leagues]
+3 failed, 20 passed
+
+After the unit parser change in unit-parser.diff:
+23 passed
+
+
+2. Factory Droid Crossref year-mismatch regression (`docs/development/crossref-year.diff`)
+
+$ droid exec --auto low 'Add a regression test for a Crossref record whose DOI and title match but whose publication year differs. Verify that the CLI flags the mismatch. Run pytest -q and report the result.'
+
+Droid edited tests/test_pipeline.py and ran:
+$ .venv/bin/pytest -q tests/test_pipeline.py::test_cli_flags_crossref_year_mismatch
+1 passed
+$ .venv/bin/pytest -q
+37 passed
+
+With the year comparison disabled in a temporary copy, the test failed because the review queue printed PASS instead of FLAGGED.

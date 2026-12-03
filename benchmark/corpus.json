@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "ingole",
+    "authors": "Rahul S. Ingole et al.",
+    "year": 2023,
+    "doi": "10.3390/molecules28083537",
+    "title": "LiNi0.6Co0.2Mn0.2O2 Cathode-Solid Electrolyte Interfacial Behavior Characterization Using Novel Method Adopting Microcavity Electrode",
+    "url": "https://doi.org/10.3390/molecules28083537",
+    "section": "Results",
+    "excerpt": "The calculated ionic conductivity of the solid electrolyte is 4.8 mS cm⁻¹ at room temperature.",
+    "reference_mS_cm": "4.8",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "slug": "wang-sulfur",
+    "authors": "Daiwei Wang et al.",
+    "year": 2023,
+    "doi": "10.1038/s41467-023-37564-z",
+    "title": "Realizing high-capacity all-solid-state lithium-sulfur batteries using a low-density inorganic solid-state electrolyte",
+    "url": "https://doi.org/10.1038/s41467-023-37564-z",
+    "section": "Abstract",
+    "excerpt": "small primary particle size (~500 nm) and bulk ionic conductivity of 6.0 mS cm⁻¹ at 25 °C",
+    "reference_mS_cm": "6.0",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "slug": "hayashi",
+    "authors": "A. Hayashi et al.",
+    "year": 2019,
+    "doi": "10.1038/s41467-019-13178-2",
+    "title": "A sodium-ion sulfide solid electrolyte with unprecedented conductivity at room temperature",
+    "url": "https://doi.org/10.1038/s41467-019-13178-2",
+    "section": "Author summary",
+    "excerpt": "which exhibits record high ionic conductivity of 32 mS/cm at room temperature.",
+    "reference_mS_cm": "32",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "slug": "jang",
+    "authors": "Yong-Jin Jang et al.",
+    "year": 2022,
+    "doi": "10.1002/advs.202204942",
+    "title": "Lithium Superionic Conduction in BH4‐Substituted Thiophosphate Solid Electrolytes",
+    "url": "https://doi.org/10.1002/advs.202204942",
+    "section": "Abstract",
+    "excerpt": "The synthesized materials exhibit a high ionic conductivity of up to 11 mS cm⁻¹ at 25 °C",
+    "reference_mS_cm": "11",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "slug": "yang",
+    "authors": "Jingui Yang et al.",
+    "year": 2026,
+    "doi": "10.1002/adma.202513204",
+    "title": "Tailored Redox‐Active Catholytes Enabling High‐Rate and High‐Loading All‐Solid‐State Lithium‐Sulfur Batteries",
+    "url": "https://doi.org/10.1002/adma.202513204",
+    "section": "Abstract",
+    "excerpt": "possessing high ionic conductivities of ≥ 7 mS cm⁻¹ at room temperature.",
+    "reference_mS_cm": "7",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "slug": "wang-chloride",
+    "authors": "Kai Wang et al.",
+    "year": 2021,
+    "doi": "10.1038/s41467-021-24697-2",
+    "title": "A cost-effective and humidity-tolerant chloride solid electrolyte for lithium batteries",
+    "url": "https://doi.org/10.1038/s41467-021-24697-2",
+    "section": "Abstract",
+    "excerpt": "high ionic conductivity (0.81 mS cm⁻¹ at room temperature), deformability, and compatibility with 4V-class cathodes",
+    "reference_mS_cm": "0.81",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "slug": "hu-compliance",
+    "authors": "L. Hu et al.",
+    "year": 2026,
+    "doi": "10.1038/s41467-025-68210-5",
+    "title": "Mechanically compliant and cost-effective 1.4Li2O-0.75ZrCl4-0.25AlCl3 solid electrolyte for all-solid-state batteries with improved cycling stability",
+    "url": "https://doi.org/10.1038/s41467-025-68210-5",
+    "section": "Abstract",
+    "excerpt": "an ionic conductivity of 2.55 mS cm⁻¹ at 25 °C and an estimated cost of $43.70 L⁻¹",
+    "reference_mS_cm": "2.55",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "slug": "tang",
+    "authors": "J. Tang et al.",
+    "year": 2026,
+    "doi": "10.1038/s41467-026-76381-y",
+    "title": "A catalytically polymerized solid electrolyte enables 450 Wh kg⁻¹ lithium–metal batteries with thermal–mechanical abuse tolerance",
+    "url": "https://doi.org/10.1038/s41467-026-76381-y",
+    "section": "Abstract",
+    "excerpt": "The resulting membrane demonstrates 191.7 MPa mechanical strength and 418.7 mS ionic conductance at 25 °C.",
+    "reference_mS_cm": null,
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "slug": "wang-halide",
+    "authors": "Q. Wang et al.",
+    "year": 2024,
+    "doi": "10.1038/s41467-024-45258-3",
+    "title": "Designing lithium halide solid electrolytes",
+    "url": "https://doi.org/10.1038/s41467-024-45258-3",
+    "section": "Results",
+    "excerpt": "Li-ion conductivity and electronic conductivity measurements result in ~2.2 mS cm⁻¹ and 3.7 × 10⁻⁹ S cm⁻¹ at room temperature",
+    "reference_mS_cm": "2.2",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "slug": "hu-oxy",
+    "authors": "Lv Hu et al.",
+    "year": 2023,
+    "doi": "10.1038/s41467-023-39522-1",
+    "title": "A cost-effective, ionically conductive and compressible oxychloride solid-state electrolyte for stable all-solid-state lithium-based batteries",
+    "url": "https://doi.org/10.1038/s41467-023-39522-1",
+    "section": "Abstract",
+    "excerpt": "an ionic conductivity of 2.42 mS cm⁻¹ at 25 °C, a compressibility enabling 94.2% density under 300 MPa",
+    "reference_mS_cm": "2.42",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+]

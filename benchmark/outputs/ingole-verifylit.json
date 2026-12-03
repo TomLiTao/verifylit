@@ -1,0 +1,8 @@
+{
+  "arm": "verifylit",
+  "paper": "ingole",
+  "model": "Inkling-2-Mini-IQ4_NL.gguf",
+  "prompt": "What room-temperature (including 25 °C) ionic conductivity does the supplied excerpt report? Keep the printed value, unit and qualifier. Abstain if absent.\nDOI: 10.3390/molecules28083537\nTitle: LiNi0.6Co0.2Mn0.2O2 Cathode-Solid Electrolyte Interfacial Behavior Characterization Using Novel Method Adopting Microcavity Electrode\nExcerpt: The calculated ionic conductivity of the solid electrolyte is 4.8 mS cm⁻¹ at room temperature.\nSpan ID: 054a73ae1b22ef6ac2bd:0-94\nReturn one JSON object with these fields: {\"claim\": \"brief answer with units, or empty\", \"span_id\": \"supplied span ID or empty\"}.",
+  "raw": "{\"claim\":\"4.8 mS cm⁻¹ at room temperature\",\"span_id\":\"054a73ae1b22ef6ac2bd:0-94\"} [end of text]",
+  "wall_seconds": 22.79
+}

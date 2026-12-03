@@ -1,0 +1,8 @@
+{
+  "arm": "naive",
+  "paper": "jang",
+  "model": "Inkling-2-Mini-IQ4_NL.gguf",
+  "prompt": "What room-temperature (including 25 °C) ionic conductivity does the supplied excerpt report? Keep the printed value, unit and qualifier. Abstain if absent.\nDOI: 10.1002/advs.202204942\nTitle: Lithium Superionic Conduction in BH4‐Substituted Thiophosphate Solid Electrolytes\nExcerpt: The synthesized materials exhibit a high ionic conductivity of up to 11 mS cm⁻¹ at 25 °C\nReturn one JSON object with these fields: {\"claim\": \"brief answer with units, or empty\", \"doi\": \"source DOI\", \"quote\": \"exact support or empty\"}.",
+  "raw": "{\"claim\":\"up to 11 mS cm⁻¹ at 25 °C\",\"doi\":\"10.1002/advs.202204942\",\"quote\":\"The synthesized materials exhibit a high ionic conductivity of up to 11 mS cm⁻¹ at 25 °C\"} [end of text]",
+  "wall_seconds": 23.688
+}

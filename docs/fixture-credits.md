@@ -1,0 +1,5 @@
+# Research excerpt credits
+
+The MIT license covers the software. The two demo excerpts and the ten benchmark excerpts retain their authors’ [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) license. The records in `benchmark/corpus.json` include the source title, first author and colleagues, year, DOI link and paper section for each excerpt. The benchmark records contain short selections and use plain-text superscripts and normalized spacing. A quotation in the CLI is exact relative to that stored canonical text.
+
+The two runtime fixtures credit Rahul S. Ingole and colleagues for the measured 4.8 mS cm⁻¹ value, and Daiwei Wang and colleagues for 6.0 mS cm⁻¹ at 25 °C. The demo’s 6.0 S/cm claim is an intentionally incorrect test input written for this project. Its error is not attributed to either paper. The offline bibliography fixture is transcribed from the publication records. [Ingole et al.](https://doi.org/10.3390/molecules28083537) · [Wang et al.](https://doi.org/10.1038/s41467-023-37564-z)

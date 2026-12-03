@@ -1,0 +1,18 @@
+--- before/verifier.py
++++ after/verifier.py
+@@ -14,9 +14,12 @@
+ # Parse grouped expressions before individual numbers so endpoints cannot be
+ # satisfied by numbers scattered across a paragraph.
+ NUM = r"[+−-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+−-]?\d+|\s*[×x]\s*10\^?[+−-]?\d+)?"
+-UNIT = (r"(?:[munpµμkMGT]?(?:S|A|V|W|Wh|Ah|F|Pa|Hz|J|g|m|s|L|K|eV)"
+-        r"(?:\s*(?:/|·|\s)\s*(?:cm|mm|m|kg|g|h|s|mol|L)(?:\^?[-+]?\d+)?)?"
+-        r"|°\s*[CF]|%)(?![a-zA-Z])")
++# Retain unfamiliar unit tokens in full. A partial match such as W in W/mK
++# would silently accept a different physical dimension.
++SYMBOL = r"[^\W\d_]+(?:\^?[-+]?\d+)?"
++CONNECTIVE = r"(?!(?:and|or|to|at|in|of|on|for|with|was|were|is|are|than|from|per|by|times)\b)"
++UNIT = (rf"(?:°\s*[CF]|%|{CONNECTIVE}{SYMBOL})"
++        rf"(?:\s*[/·]\s*{SYMBOL}|\s+(?:cm|mm|m|kg|g|h|s|mol|L)\^?[-+]\d+)*")
+ QUANTITY = re.compile(rf"(?<![\w.])(?P<qual>≥|≤|>|<|~|≈|up to\s+|at least\s+)?\s*"
+                       rf"(?P<num>{NUM}(?:\s*(?:±|–|—|-|\bto\b)\s*{NUM})?)"
+                       rf"(?:\s*(?P<unit>{UNIT}))?(?![\d.]*\d)")

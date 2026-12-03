@@ -1,0 +1,24 @@
+[
+  {
+    "slug": "ingole",
+    "authors": "Rahul S. Ingole et al.",
+    "year": 2023,
+    "doi": "10.3390/molecules28083537",
+    "title": "LiNi0.6Co0.2Mn0.2O2 Cathode-Solid Electrolyte Interfacial Behavior Characterization Using Novel Method Adopting Microcavity Electrode",
+    "url": "https://doi.org/10.3390/molecules28083537",
+    "section": "Results",
+    "excerpt": "The calculated ionic conductivity of the solid electrolyte is 4.8 mS cm⁻¹ at room temperature.",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "slug": "wang-sulfur",
+    "authors": "Daiwei Wang et al.",
+    "year": 2023,
+    "doi": "10.1038/s41467-023-37564-z",
+    "title": "Realizing high-capacity all-solid-state lithium-sulfur batteries using a low-density inorganic solid-state electrolyte",
+    "url": "https://doi.org/10.1038/s41467-023-37564-z",
+    "section": "Abstract",
+    "excerpt": "small primary particle size (~500 nm) and bulk ionic conductivity of 6.0 mS cm⁻¹ at 25 °C",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+]

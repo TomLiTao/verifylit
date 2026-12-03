@@ -1,0 +1,8 @@
+{
+  "arm": "verifylit",
+  "paper": "wang-sulfur",
+  "model": "Inkling-2-Mini-IQ4_NL.gguf",
+  "prompt": "What room-temperature (including 25 °C) ionic conductivity does the supplied excerpt report? Keep the printed value, unit and qualifier. Abstain if absent.\nDOI: 10.1038/s41467-023-37564-z\nTitle: Realizing high-capacity all-solid-state lithium-sulfur batteries using a low-density inorganic solid-state electrolyte\nExcerpt: small primary particle size (~500 nm) and bulk ionic conductivity of 6.0 mS cm⁻¹ at 25 °C\nSpan ID: 0b017c0ef646a5124faa:0-89\nReturn one JSON object with these fields: {\"claim\": \"brief answer with units, or empty\", \"span_id\": \"supplied span ID or empty\"}.",
+  "raw": "{\"claim\":\"6.0 mS cm⁻¹ at 25 °C\",\"span_id\":\"0b017c0ef646a5124faa:0-89\"} [end of text]",
+  "wall_seconds": 22.844
+}

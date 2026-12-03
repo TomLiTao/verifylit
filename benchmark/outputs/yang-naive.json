@@ -1,0 +1,8 @@
+{
+  "arm": "naive",
+  "paper": "yang",
+  "model": "Inkling-2-Mini-IQ4_NL.gguf",
+  "prompt": "What room-temperature (including 25 °C) ionic conductivity does the supplied excerpt report? Keep the printed value, unit and qualifier. Abstain if absent.\nDOI: 10.1002/adma.202513204\nTitle: Tailored Redox‐Active Catholytes Enabling High‐Rate and High‐Loading All‐Solid‐State Lithium‐Sulfur Batteries\nExcerpt: possessing high ionic conductivities of ≥ 7 mS cm⁻¹ at room temperature.\nReturn one JSON object with these fields: {\"claim\": \"brief answer with units, or empty\", \"doi\": \"source DOI\", \"quote\": \"exact support or empty\"}.",
+  "raw": "{\"claim\":\"≥ 7 mS cm⁻¹ at room temperature\",\"doi\":\"10.1002/adma.202513204\",\"quote\":\"possessing high ionic conductivities of ≥ 7 mS cm⁻¹ at room temperature.\"} [end of text]",
+  "wall_seconds": 25.689
+}

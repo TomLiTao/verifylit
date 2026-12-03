@@ -1,0 +1,8 @@
+{
+  "arm": "naive",
+  "paper": "wang-chloride",
+  "model": "Inkling-2-Mini-IQ4_NL.gguf",
+  "prompt": "What room-temperature (including 25 °C) ionic conductivity does the supplied excerpt report? Keep the printed value, unit and qualifier. Abstain if absent.\nDOI: 10.1038/s41467-021-24697-2\nTitle: A cost-effective and humidity-tolerant chloride solid electrolyte for lithium batteries\nExcerpt: high ionic conductivity (0.81 mS cm⁻¹ at room temperature), deformability, and compatibility with 4V-class cathodes\nReturn one JSON object with these fields: {\"claim\": \"brief answer with units, or empty\", \"doi\": \"source DOI\", \"quote\": \"exact support or empty\"}.",
+  "raw": "{\"claim\":\"0.81 mS cm⁻¹ at room temperature\",\"doi\":\"10.1038/s41467-021-24697-2\",\"quote\":\"high ionic conductivity (0.81 mS cm⁻¹ at room temperature)\"} [end of text]",
+  "wall_seconds": 24.256
+}

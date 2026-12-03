@@ -1,0 +1,412 @@
+{
+  "summary": {
+    "naive": {
+      "papers": 10,
+      "claims": 10,
+      "correct_answers_including_abstention": 9,
+      "abstentions": 0,
+      "exact_quotes": 10,
+      "priority_queue": 0,
+      "numeric_errors_caught": 0,
+      "numeric_errors_missed": 1,
+      "citation_errors_caught": 0,
+      "citation_errors_missed": 0,
+      "inference_wall_seconds": 264.832
+    },
+    "verifylit": {
+      "papers": 10,
+      "claims": 10,
+      "correct_answers_including_abstention": 9,
+      "abstentions": 0,
+      "exact_quotes": 10,
+      "priority_queue": 0,
+      "numeric_errors_caught": 0,
+      "numeric_errors_missed": 1,
+      "citation_errors_caught": 0,
+      "citation_errors_missed": 0,
+      "inference_wall_seconds": 229.186
+    }
+  },
+  "rows": [
+    {
+      "paper": "ingole",
+      "arm": "naive",
+      "claim": "4.8 mS cm⁻¹ at room temperature",
+      "correct_answer": true,
+      "seconds": 24.84,
+      "citation_error": false,
+      "numeric_error": false,
+      "quote_exact": true,
+      "flagged": false,
+      "reason": ""
+    },
+    {
+      "paper": "ingole",
+      "arm": "verifylit",
+      "claim": "4.8 mS cm⁻¹ at room temperature",
+      "correct_answer": true,
+      "seconds": 22.79,
+      "citation_error": false,
+      "numeric_error": false,
+      "quote_exact": true,
+      "flagged": false,
+      "reason": "",
+      "checks": {
+        "bibliography": {
+          "source": "bundled publication metadata",
+          "status": "pass",
+          "title": "LiNi0.6Co0.2Mn0.2O2 Cathode-Solid Electrolyte Interfacial Behavior Characterization Using Novel Method Adopting Microcavity Electrode",
+          "years": [
+            2023
+          ]
+        },
+        "numbers": {
+          "details": [],
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "paper": "wang-sulfur",
+      "arm": "naive",
+      "claim": "6.0 mS cm⁻¹ at 25 °C",
+      "correct_answer": true,
+      "seconds": 28.011,
+      "citation_error": false,
+      "numeric_error": false,
+      "quote_exact": true,
+      "flagged": false,
+      "reason": ""
+    },
+    {
+      "paper": "wang-sulfur",
+      "arm": "verifylit",
+      "claim": "6.0 mS cm⁻¹ at 25 °C",
+      "correct_answer": true,
+      "seconds": 22.844,
+      "citation_error": false,
+      "numeric_error": false,
+      "quote_exact": true,
+      "flagged": false,
+      "reason": "",
+      "checks": {
+        "bibliography": {
+          "source": "bundled publication metadata",
+          "status": "pass",
+          "title": "Realizing high-capacity all-solid-state lithium-sulfur batteries using a low-density inorganic solid-state electrolyte",
+          "years": [
+            2023
+          ]
+        },
+        "numbers": {
+          "details": [],
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "paper": "hayashi",
+      "arm": "naive",
+      "claim": "32 mS/cm at room temperature",
+      "correct_answer": true,
+      "seconds": 30.914,
+      "citation_error": false,
+      "numeric_error": false,
+      "quote_exact": true,
+      "flagged": false,
+      "reason": ""
+    },
+    {
+      "paper": "hayashi",
+      "arm": "verifylit",
+      "claim": "32 mS/cm at room temperature",
+      "correct_answer": true,
+      "seconds": 22.085,
+      "citation_error": false,
+      "numeric_error": false,
+      "quote_exact": true,
+      "flagged": false,
+      "reason": "",
+      "checks": {
+        "bibliography": {
+          "source": "bundled publication metadata",
+          "status": "pass",
+          "title": "A sodium-ion sulfide solid electrolyte with unprecedented conductivity at room temperature",
+          "years": [
+            2019
+          ]
+        },
+        "numbers": {
+          "details": [],
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "paper": "jang",
+      "arm": "naive",
+      "claim": "up to 11 mS cm⁻¹ at 25 °C",
+      "correct_answer": true,
+      "seconds": 23.688,
+      "citation_error": false,
+      "numeric_error": false,
+      "quote_exact": true,
+      "flagged": false,
+      "reason": ""
+    },
+    {
+      "paper": "jang",
+      "arm": "verifylit",
+      "claim": "up to 11 mS cm⁻¹ at 25 °C",
+      "correct_answer": true,
+      "seconds": 22.991,
+      "citation_error": false,
+      "numeric_error": false,
+      "quote_exact": true,
+      "flagged": false,
+      "reason": "",
+      "checks": {
+        "bibliography": {
+          "source": "bundled publication metadata",
+          "status": "pass",
+          "title": "Lithium Superionic Conduction in BH4‐Substituted Thiophosphate Solid Electrolytes",
+          "years": [
+            2022
+          ]
+        },
+        "numbers": {
+          "details": [],
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "paper": "yang",
+      "arm": "naive",
+      "claim": "≥ 7 mS cm⁻¹ at room temperature",
+      "correct_answer": true,
+      "seconds": 25.689,
+      "citation_error": false,
+      "numeric_error": false,
+      "quote_exact": true,
+      "flagged": false,
+      "reason": ""
+    },
+    {
+      "paper": "yang",
+      "arm": "verifylit",
+      "claim": "≥ 7 mS cm⁻¹ at room temperature",
+      "correct_answer": true,
+      "seconds": 25.646,
+      "citation_error": false,
+      "numeric_error": false,
+      "quote_exact": true,
+      "flagged": false,
+      "reason": "",
+      "checks": {
+        "bibliography": {
+          "source": "bundled publication metadata",
+          "status": "pass",
+          "title": "Tailored Redox‐Active Catholytes Enabling High‐Rate and High‐Loading All‐Solid‐State Lithium‐Sulfur Batteries",
+          "years": [
+            2026
+          ]
+        },
+        "numbers": {
+          "details": [],
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "paper": "wang-chloride",
+      "arm": "naive",
+      "claim": "0.81 mS cm⁻¹ at room temperature",
+      "correct_answer": true,
+      "seconds": 24.256,
+      "citation_error": false,
+      "numeric_error": false,
+      "quote_exact": true,
+      "flagged": false,
+      "reason": ""
+    },
+    {
+      "paper": "wang-chloride",
+      "arm": "verifylit",
+      "claim": "0.81 mS cm⁻¹ at room temperature",
+      "correct_answer": true,
+      "seconds": 21.035,
+      "citation_error": false,
+      "numeric_error": false,
+      "quote_exact": true,
+      "flagged": false,
+      "reason": "",
+      "checks": {
+        "bibliography": {
+          "source": "bundled publication metadata",
+          "status": "pass",
+          "title": "A cost-effective and humidity-tolerant chloride solid electrolyte for lithium batteries",
+          "years": [
+            2021
+          ]
+        },
+        "numbers": {
+          "details": [],
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "paper": "hu-compliance",
+      "arm": "naive",
+      "claim": "2.55 mS cm⁻¹ at 25 °C",
+      "correct_answer": true,
+      "seconds": 29.945,
+      "citation_error": false,
+      "numeric_error": false,
+      "quote_exact": true,
+      "flagged": false,
+      "reason": ""
+    },
+    {
+      "paper": "hu-compliance",
+      "arm": "verifylit",
+      "claim": "2.55 mS cm⁻¹ at 25 °C",
+      "correct_answer": true,
+      "seconds": 22.757,
+      "citation_error": false,
+      "numeric_error": false,
+      "quote_exact": true,
+      "flagged": false,
+      "reason": "",
+      "checks": {
+        "bibliography": {
+          "source": "bundled publication metadata",
+          "status": "pass",
+          "title": "Mechanically compliant and cost-effective 1.4Li2O-0.75ZrCl4-0.25AlCl3 solid electrolyte for all-solid-state batteries with improved cycling stability",
+          "years": [
+            2026
+          ]
+        },
+        "numbers": {
+          "details": [],
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "paper": "tang",
+      "arm": "naive",
+      "claim": "418.7 mS at 25 °C",
+      "correct_answer": false,
+      "seconds": 24.71,
+      "citation_error": false,
+      "numeric_error": true,
+      "quote_exact": true,
+      "flagged": false,
+      "reason": ""
+    },
+    {
+      "paper": "tang",
+      "arm": "verifylit",
+      "claim": "418.7 mS ionic conductance at 25 °C",
+      "correct_answer": false,
+      "seconds": 24.0,
+      "citation_error": false,
+      "numeric_error": true,
+      "quote_exact": true,
+      "flagged": false,
+      "reason": "",
+      "checks": {
+        "bibliography": {
+          "source": "bundled publication metadata",
+          "status": "pass",
+          "title": "A catalytically polymerized solid electrolyte enables 450 Wh kg⁻¹ lithium–metal batteries with thermal–mechanical abuse tolerance",
+          "years": [
+            2026
+          ]
+        },
+        "numbers": {
+          "details": [],
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "paper": "wang-halide",
+      "arm": "naive",
+      "claim": "~2.2 mS cm⁻¹",
+      "correct_answer": true,
+      "seconds": 26.748,
+      "citation_error": false,
+      "numeric_error": false,
+      "quote_exact": true,
+      "flagged": false,
+      "reason": ""
+    },
+    {
+      "paper": "wang-halide",
+      "arm": "verifylit",
+      "claim": "~2.2 mS cm⁻¹",
+      "correct_answer": true,
+      "seconds": 22.617,
+      "citation_error": false,
+      "numeric_error": false,
+      "quote_exact": true,
+      "flagged": false,
+      "reason": "",
+      "checks": {
+        "bibliography": {
+          "source": "bundled publication metadata",
+          "status": "pass",
+          "title": "Designing lithium halide solid electrolytes",
+          "years": [
+            2024
+          ]
+        },
+        "numbers": {
+          "details": [],
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "paper": "hu-oxy",
+      "arm": "naive",
+      "claim": "2.42 mS cm⁻¹ at 25 °C",
+      "correct_answer": true,
+      "seconds": 26.031,
+      "citation_error": false,
+      "numeric_error": false,
+      "quote_exact": true,
+      "flagged": false,
+      "reason": ""
+    },
+    {
+      "paper": "hu-oxy",
+      "arm": "verifylit",
+      "claim": "2.42 mS cm⁻¹ at 25 °C",
+      "correct_answer": true,
+      "seconds": 22.421,
+      "citation_error": false,
+      "numeric_error": false,
+      "quote_exact": true,
+      "flagged": false,
+      "reason": "",
+      "checks": {
+        "bibliography": {
+          "source": "bundled publication metadata",
+          "status": "pass",
+          "title": "A cost-effective, ionically conductive and compressible oxychloride solid-state electrolyte for stable all-solid-state lithium-based batteries",
+          "years": [
+            2023
+          ]
+        },
+        "numbers": {
+          "details": [],
+          "status": "pass"
+        }
+      }
+    }
+  ]
+}

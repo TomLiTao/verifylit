@@ -1,0 +1,8 @@
+{
+  "arm": "verifylit",
+  "paper": "hu-compliance",
+  "model": "Inkling-2-Mini-IQ4_NL.gguf",
+  "prompt": "What room-temperature (including 25 °C) ionic conductivity does the supplied excerpt report? Keep the printed value, unit and qualifier. Abstain if absent.\nDOI: 10.1038/s41467-025-68210-5\nTitle: Mechanically compliant and cost-effective 1.4Li2O-0.75ZrCl4-0.25AlCl3 solid electrolyte for all-solid-state batteries with improved cycling stability\nExcerpt: an ionic conductivity of 2.55 mS cm⁻¹ at 25 °C and an estimated cost of $43.70 L⁻¹\nSpan ID: 48df10f75bb5f0611745:0-82\nReturn one JSON object with these fields: {\"claim\": \"brief answer with units, or empty\", \"span_id\": \"supplied span ID or empty\"}.",
+  "raw": "{\"claim\":\"2.55 mS cm⁻¹ at 25 °C\",\"span_id\":\"48df10f75bb5f0611745:0-82\"} [end of text]",
+  "wall_seconds": 22.757
+}
