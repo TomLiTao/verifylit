@@ -1,10 +1,20 @@
 # verifylit
 
-`verifylit` checks a literature claim against the exact characters that support it. In the bundled demo, “6.0 S/cm” looks plausible until the source reveals “6.0 mS cm⁻¹”. The reviewer sees the claim, the quote, the unit mismatch, and the publication together.
+`verifylit` extracts claims from open-access papers without letting a language model write the quotation.
 
-![Terminal output showing verifylit demo and the priority review queue.](docs/demo-review.svg)
+## The idea
+
+Typical LLM literature workflows ask a model to read papers and output summaries, quotes, and citations in one pass. That makes subtle errors easy to miss: a dropped unit prefix (`mS/cm` to `S/cm`), a silently rounded figure, a stripped bound (`≥` or `up to`), or an off-by-one publication year.
+
+`verifylit` splits extraction from verification. Papers are saved as raw bytes with SHA-256 hashes and indexed into sentences and JATS table rows using character offsets `[start, end)`. The extractor model only returns a `span_id` and a claim; Python slices the quote directly from the stored canonical text. Before anything reaches the reader, code checks every number, qualifier, range, tolerance, and compound unit against that slice (keeping unfamiliar units intact so `4.8 W/mK` does not match `4.8 W`), and checks the DOI or arXiv ID, title, and year against Crossref or arXiv. An optional `--semantic` pass sends only the question, sliced quote, and claim to a second model to catch answers to the wrong physical quantity, such as conductance instead of conductivity.
+
+Everything stays in a single SQLite file (`evidence.sqlite`) alongside separate human review decisions, so any exported claim can be traced back to its exact bytes and character slice offline.
 
 ## Run the offline demo
+
+In the bundled demo, “6.0 S/cm” looks plausible until the source slice shows “6.0 mS cm⁻¹”. The reviewer sees the claim, the exact source text, the unit mismatch, and the publication record together.
+
+![Terminal output showing verifylit demo and the priority review queue.](docs/demo-review.svg)
 
 Use Python 3.11 or later. Installation downloads dependencies unless they are already cached. After installation, the demo runs offline.
 
