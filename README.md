@@ -65,6 +65,7 @@ Use `--response selection.json` with `extract` to replay a response of the form 
 | `verifylit verify RUN [--check-crossref] [--check-numbers] [--semantic]` | Check bibliography identity, numeric traceability, and optional semantics |
 | `verifylit review RUN [--list \| --claim-id ID --decision D --note TEXT]` | Inspect flagged and passing claims or record review decisions |
 | `verifylit export RUN --out FILE [--format markdown \| json]` | Export a self-contained Markdown or JSON evidence report |
+| `verifylit mcp [--run-root DIR] [--allow-network]` | Run the `verifylit` MCP server over `stdio` |
 
 ### Environment variables
 
@@ -87,6 +88,17 @@ Use `--response selection.json` with `extract` to replay a response of the form 
 | Review and export | Exact quotation, individual gate outcomes, reviewer decision, annotation and source provenance |
 
 Offsets count characters in the stored canonical text. JATS preserves sentence and table-row boundaries. PDF indexing uses Poppler’s extracted prose and depends on the document’s text layer and reading order. An unavailable registry lookup goes to review. A passing numeric check establishes lexical support and can still miss an answer to the wrong scientific question.
+
+## Use with AI Agents (MCP)
+
+Install the optional MCP server extra and start `verifylit mcp` over `stdio` scoped to your runs directory (offline-safe by default):
+
+```sh
+python -m pip install 'verifylit[mcp]'
+verifylit mcp --run-root .
+```
+
+The MCP server exposes 7 tools (`verifylit_demo`, `verifylit_search_spans`, `verifylit_submit_claim`, `verifylit_verify_number`, `verifylit_list_evidence`, `verifylit_trace_claim`, and `verifylit_review_claim`) plus the `verifylit://run/{run_dir}/report.md` resource. See the [MCP guide](docs/mcp.md) for Factory Droid, Claude Code, and Cursor configurations and an example agent session.
 
 ## Paired benchmark
 

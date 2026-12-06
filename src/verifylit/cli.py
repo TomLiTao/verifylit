@@ -203,6 +203,29 @@ def demo(
     console.print(f"Inspect: verifylit review {out} --list")
 
 
+@app.command()
+def mcp(
+    run_root: Annotated[Path, typer.Option(help="Root directory containing evidence runs.")] = Path(
+        "."
+    ),
+    allow_network: Annotated[
+        bool, typer.Option(help="Allow live Crossref/arXiv lookup when submitting claims.")
+    ] = False,
+):
+    """Run the verifylit MCP server over stdio."""
+    try:
+        from . import mcp_server
+    except ModuleNotFoundError as exc:
+        if exc.name and exc.name.split(".")[0] != "mcp":
+            raise
+        err_console.print(
+            "MCP support requires the optional mcp extra. Install with: pip install 'verifylit[mcp]'"
+        )
+        raise typer.Exit(1) from None
+    server = mcp_server.build_server(run_root=run_root, allow_network=allow_network)
+    server.run(transport="stdio")
+
+
 def main():
     try:
         app()
