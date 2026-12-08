@@ -18,6 +18,7 @@ Canonical SHA-256 `10517da4447924e397d05021ec571aeda289f72d510bc1bfbd7dc2390af1f
 Retrieved 2026-12-03 (public excerpt capture, UTC).
 
 - bibliography: pass — bundled publication metadata
+- dimensions: pass
 - numbers: flag — Untraced quantity: 6.0 S/cm
 
 ## The ionic conductivity is 4.8 mS/cm at room temperature.
@@ -38,4 +39,5 @@ Canonical SHA-256 `2f450f0bcb164039ff1a750bc75248d8fc65b9b2b19a18001dbb56b22c622
 Retrieved 2026-12-03 (public excerpt capture, UTC).
 
 - bibliography: pass — bundled publication metadata
+- dimensions: pass
 - numbers: pass

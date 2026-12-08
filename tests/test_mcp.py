@@ -60,6 +60,32 @@ def test_verify_number_unit_swap_and_pass(tmp_path):
         assert not res_ok.isError
         assert ok == {"ok": True, "errors": []}
 
+        dimension_res, dimension = await _call_tool(
+            session,
+            "verifylit_verify_number",
+            {
+                "claim": "418.7 mS ionic conductance at 25 °C",
+                "source_quote": "418.7 mS ionic conductance at 25 °C",
+                "question": "What room-temperature ionic conductivity (mS/cm) is reported?",
+            },
+        )
+        assert not dimension_res.isError
+        assert dimension["ok"] is False
+        assert "conductance" in dimension["errors"][0]
+
+        unit_res, unit = await _call_tool(
+            session,
+            "verifylit_verify_number",
+            {
+                "claim": "418.7 mS",
+                "source_quote": "418.7 mS",
+                "expected_unit": "mS/cm",
+            },
+        )
+        assert not unit_res.isError
+        assert unit["ok"] is False
+        assert "conductance" in unit["errors"][0]
+
     _run_with_client(tmp_path, check)
 
 

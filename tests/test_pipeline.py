@@ -25,6 +25,7 @@ def test_demo_cli_review_round_trip(tmp_path):
     assert runner.invoke(app, ["demo", "--out", path]).exit_code == 0
     report = json.loads((tmp_path / "evidence.json").read_text())["evidence"]
     assert [x["status"] for x in report] == ["flagged", "pass"]
+    assert all(x["checks"]["dimensions"]["status"] == "pass" for x in report)
     key = report[0]["id"]
     cmd = ["review", path, "--claim-id", key, "--decision", "rejected", "--note", "Unit swap."]
     assert runner.invoke(app, cmd).exit_code == 0
@@ -172,7 +173,7 @@ def test_cli_version():
     runner = CliRunner()
     result = runner.invoke(app, ["--version"])
     assert result.exit_code == 0
-    assert result.output.strip() == "verifylit 0.1.0"
+    assert result.output.strip() == "verifylit 0.2.0"
 
 
 def test_review_empty_and_note_only(tmp_path):

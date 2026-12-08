@@ -76,7 +76,7 @@ All `run_dir` arguments are resolved relative to `--run-root`; path traversal ou
 | `verifylit_demo(run_dir="verifylit-demo")` | Run the offline public-paper demo and export Markdown/JSON reports |
 | `verifylit_search_spans(run_dir, query, limit=10)` | Search indexed spans in `evidence.sqlite` and return `span_id`, `paper_id`, `section`, `start`, `end`, and `quote` |
 | `verifylit_submit_claim(run_dir, question, span_id, claim)` | Validate `span_id`, store the claim, slice the exact quote, and run deterministic verification |
-| `verifylit_verify_number(claim, source_quote)` | Stateless check of numbers, qualifiers, ranges, and units against a source quote |
+| `verifylit_verify_number(claim, source_quote, question="", expected_unit=None)` | Stateless check of numbers, qualifiers, ranges, units, and optional target physical dimensions |
 | `verifylit_list_evidence(run_dir, status="all")` | List stored claims filtered by `"all"`, `"flagged"`, or `"pass"` |
 | `verifylit_trace_claim(run_dir, claim_id)` | Recompute raw and canonical SHA-256 hashes and verify `canonical[start:end]` |
 | `verifylit_review_claim(run_dir, claim_id, decision, note="")` | Record `"approved"` or `"rejected"` with an optional reviewer note |

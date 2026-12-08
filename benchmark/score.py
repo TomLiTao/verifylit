@@ -80,7 +80,9 @@ def score_one(paper, result):
         )
         row["flagged"] = record["status"] != "pass"
         row["citation_error"] = record["source"]["doi"] != paper["doi"]
-        row["reason"] = "; ".join(record["checks"]["numbers"]["details"])
+        row["reason"] = "; ".join(
+            detail for check in record["checks"].values() for detail in check.get("details", [])
+        )
         row["checks"] = record["checks"]
     return row
 

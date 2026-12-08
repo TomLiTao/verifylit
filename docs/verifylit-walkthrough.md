@@ -47,13 +47,13 @@ The benchmark paired naive extraction with constrained span selection on ten pub
 | Answer matches human reference | 9/10 | 9/10 |
 | Claims returned | 10 | 10 |
 | Exact supporting quotations | 10/10 | 10/10 |
-| Wrong target quantities caught / missed | 0 / 1 | 0 / 1 |
+| Wrong target quantities caught / missed | 0 / 1 | 1 / 0 |
 | Citation errors caught / missed | 0 / 0 | 0 / 0 |
-| Claims sent to priority review | n/a | 0 |
+| Claims sent to priority review | n/a | 1 |
 | Inference wall time, seconds | 264.8 | 229.2 |
 
-Both arms quoted all ten excerpts exactly and answered nine questions correctly. Both returned 418.7 mS from the conductance-only excerpt. The constrained answer passed the lexical checks because the number and unit appear in the source. The question asks for conductivity, which requires a length dimension. The benchmark counted one missed target-quantity error in each arm. No fabricated citation occurred in this sample, and the optional semantic reviewer was disabled. Each excerpt offers one candidate span. This experiment measures quotation fidelity and claim checking on supplied text. Whole-paper retrieval and span selection remain separate evaluation questions. The seeded demo error is excluded from these metrics.
+Both arms quoted all ten excerpts exactly and answered nine questions correctly. Both returned 418.7 mS from the conductance-only excerpt. The constrained answer still passes the lexical numeric check because the number and unit appear in the source, but the physical-dimension guard now flags it: conductance lacks the length denominator required for conductivity. The naive arm still misses that target-quantity error; the verified arm catches it and sends the claim to priority review. No fabricated citation occurred in this sample, and the optional semantic reviewer was disabled. Each excerpt offers one candidate span. This experiment measures quotation fidelity and claim checking on supplied text. Whole-paper retrieval and span selection remain separate evaluation questions. The seeded demo error is excluded from these metrics.
 
-The reproducible scoring command is `python benchmark/score.py`. It replays saved outputs locally and invokes the same span validation, indexing, slicing and numeric checks used by the CLI. Live scholarly endpoints could not be reached from the build environment. HTTP fixture tests exercised their response formats, identifier mismatches, partial retrieval and rate-limit handling.
+The reproducible scoring command is `python benchmark/score.py`. It replays saved outputs locally and invokes the same span validation, indexing, slicing and verification checks used by the CLI. Live scholarly endpoints could not be reached from the build environment. HTTP fixture tests exercised their response formats, identifier mismatches, partial retrieval and rate-limit handling.
 
-With network access blocked in Python 3.13, the offline demo ran cleanly, all 42 tests passed, and benchmark replay reproduced `benchmark/results.json` byte for byte.
+With network access blocked in Python 3.13, the offline demo ran cleanly, all 67 tests passed, and benchmark replay reproduced `benchmark/results.json` byte for byte.

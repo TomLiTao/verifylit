@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-08
+
+### Added
+- `verifylit mcp` stdio server with offline demo, span search, claim submission, deterministic number verification, evidence listing, provenance tracing, and review tools.
+- Pure-Python physical-dimension unit guard with SI prefixes, compound units, question-target inference, and optional `question` / `expected_unit` MCP arguments.
+- Dimension regressions and benchmark coverage for the conductance-versus-conductivity mismatch.
+
+### Changed
+- The verified benchmark arm now deterministically flags the `tang` conductance answer: one numeric error caught, none missed, and one priority-review item.
+
 ## [0.1.0] - 2026-12-03
 
 ### Added

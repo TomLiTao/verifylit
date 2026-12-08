@@ -6,7 +6,7 @@
 
 Typical LLM literature workflows ask a model to read papers and output summaries, quotes, and citations in one pass. That makes subtle errors easy to miss: a dropped unit prefix (`mS/cm` to `S/cm`), a silently rounded figure, a stripped bound (`≥` or `up to`), or an off-by-one publication year.
 
-`verifylit` splits extraction from verification. Papers are saved as raw bytes with SHA-256 hashes and indexed into sentences and JATS table rows using character offsets `[start, end)`. The extractor model only returns a `span_id` and a claim; Python slices the quote directly from the stored canonical text. Before anything reaches the reader, code checks every number, qualifier, range, tolerance, and compound unit against that slice (keeping unfamiliar units intact so `4.8 W/mK` does not match `4.8 W`), and checks the DOI or arXiv ID, title, and year against Crossref or arXiv. An optional `--semantic` pass sends only the question, sliced quote, and claim to a second model to catch answers to the wrong physical quantity, such as conductance instead of conductivity.
+`verifylit` splits extraction from verification. Papers are saved as raw bytes with SHA-256 hashes and indexed into sentences and JATS table rows using character offsets `[start, end)`. The extractor model only returns a `span_id` and a claim; Python slices the quote directly from the stored canonical text. Before anything reaches the reader, code checks every number, qualifier, range, tolerance, and compound unit against that slice (keeping unfamiliar units intact so `4.8 W/mK` does not match `4.8 W`), and checks the DOI or arXiv ID, title, and year against Crossref or arXiv. A pure-Python physical-dimension guard compares recognized claim units with the question's target, so conductance cannot satisfy a conductivity question. Auxiliary conditions such as `25 °C` do not cause a mismatch when a target quantity is present, and unknown units are not assigned a guessed dimension. An optional `--semantic` pass sends only the question, sliced quote, and claim to a second model for a separate relevance and support check.
 
 Everything stays in a single SQLite file (`evidence.sqlite`) alongside separate human review decisions, so any exported claim can be traced back to its exact bytes and character slice offline.
 
@@ -62,7 +62,7 @@ Use `--response selection.json` with `extract` to replay a response of the form 
 | `verifylit fetch QUERY --out DIR [--max-papers N]` | Fetch open-access papers from Europe PMC, arXiv, and OpenAlex |
 | `verifylit index RUN` | Index sentences and table rows with half-open character offsets |
 | `verifylit extract RUN --question Q [--response FILE]` | Select supporting span IDs with a model or replay saved JSON |
-| `verifylit verify RUN [--check-crossref] [--check-numbers] [--semantic]` | Check bibliography identity, numeric traceability, and optional semantics |
+| `verifylit verify RUN [--check-crossref] [--check-numbers] [--semantic]` | Check bibliography identity, numeric traceability, physical dimensions, and optional semantics |
 | `verifylit review RUN [--list \| --claim-id ID --decision D --note TEXT]` | Inspect flagged and passing claims or record review decisions |
 | `verifylit export RUN --out FILE [--format markdown \| json]` | Export a self-contained Markdown or JSON evidence report |
 | `verifylit mcp [--run-root DIR] [--allow-network]` | Run the `verifylit` MCP server over `stdio` |
@@ -84,7 +84,7 @@ Use `--response selection.json` with `extract` to replay a response of the form 
 | Fetch | Original source bytes, SHA-256, retrieval time, publication identifiers and source URL |
 | Index | Canonical text and its hash, section, span kind, and half-open Unicode character offsets |
 | Extract | Question, validated span ID, claim and stable claim ID |
-| Verify | DOI or arXiv identity, publication title and year, numeric tokens, optional semantic result |
+| Verify | DOI or arXiv identity, publication title and year, numeric tokens, physical dimensions, optional semantic result |
 | Review and export | Exact quotation, individual gate outcomes, reviewer decision, annotation and source provenance |
 
 Offsets count characters in the stored canonical text. JATS preserves sentence and table-row boundaries. PDF indexing uses Poppler’s extracted prose and depends on the document’s text layer and reading order. An unavailable registry lookup goes to review. A passing numeric check establishes lexical support and can still miss an answer to the wrong scientific question.
@@ -109,12 +109,12 @@ Ten short, preselected open-access excerpts, one human-confirmed reference answe
 | Answer matches human reference | 9/10 | 9/10 |
 | Claims returned | 10 | 10 |
 | Exact supporting quotations | 10/10 | 10/10 |
-| Wrong target quantities caught / missed | 0 / 1 | 0 / 1 |
+| Wrong target quantities caught / missed | 0 / 1 | 1 / 0 |
 | Citation errors caught / missed | 0 / 0 | 0 / 0 |
-| Claims sent to priority review | n/a | 0 |
+| Claims sent to priority review | n/a | 1 |
 | Inference wall time, seconds | 264.8 | 229.2 |
 
-Both arms quoted all ten excerpts exactly and answered nine questions correctly. Both returned 418.7 mS from the conductance-only excerpt. The constrained answer passed the lexical checks because the number and unit appear in the source. The question asks for conductivity, which requires a length dimension. The benchmark counted one missed target-quantity error in each arm. No fabricated citation occurred in this sample, and the optional semantic reviewer was disabled. Timing includes CPU model loading for each prediction. The offline demo is a separate measurement. [Protocol and reproduction commands](benchmark/README.md) · [Per-paper results](benchmark/results.json)
+Both arms quoted all ten excerpts exactly and answered nine questions correctly. Both returned 418.7 mS from the conductance-only excerpt. The constrained answer still passes the lexical numeric check because the number and unit appear in the source, but the physical-dimension guard now flags it: conductance lacks the length denominator required for conductivity. The naive arm still misses that target-quantity error; the verified arm catches it and sends the claim to priority review. No fabricated citation occurred in this sample, and the optional semantic reviewer was disabled. Timing includes CPU model loading for each prediction. The offline demo is a separate measurement. [Protocol and reproduction commands](benchmark/README.md) · [Per-paper results](benchmark/results.json)
 
 ## Development
 

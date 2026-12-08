@@ -8,6 +8,7 @@ from collections import Counter
 import httpx
 from lxml import etree
 
+from .dimensions import dimension_name, expected_dimensions, unit_dimension
 from .fetchers import lookup, public_error
 from .models import Semantic, completion
 from .storage import SPAN_QUERY, encode, quote, setting
@@ -65,6 +66,39 @@ def number_errors(claim, source):
     return errors
 
 
+def dimension_errors(question: str, claim: str, *, expected_unit: str | None = None) -> list[str]:
+    """Flag recognized claim units that do not answer the requested dimension."""
+    expected, label = expected_dimensions(question, expected_unit)
+    if not expected:
+        return []
+
+    recognized = []
+    unrecognized = False
+    for qty in quantities(claim):
+        unit = qty[2]
+        if not unit:
+            continue
+        dim = unit_dimension(unit)
+        if dim is None:
+            unrecognized = True
+            continue
+        if dim in expected:
+            return []
+        recognized.append((" ".join(filter(None, qty)), dim))
+
+    # An unfamiliar unit cannot be used as evidence of a mismatch. Temperature
+    # alone is also inconclusive when another quantity uses an unknown unit.
+    if not recognized:
+        return []
+    temperature = unit_dimension("K")
+    target_candidates = [item for item in recognized if item[1] != temperature]
+    if unrecognized and not target_candidates:
+        return []
+    found = target_candidates or recognized
+    details = ", ".join(f'{dimension_name(dim)} in "{text}"' for text, dim in found)
+    return [f"No quantity matches expected {label}; found {details}."]
+
+
 def title_key(text):
     return "".join(c for c in normalized(text).casefold() if c.isalnum())
 
@@ -82,7 +116,7 @@ def identity(meta, reference, origin):
     }
 
 
-def verify(db, http, *, bibliography=True, numbers=True, semantic=False):
+def verify(db, http, *, bibliography=True, numbers=True, dimensions=True, semantic=False):
     refs = setting(db, "offline_references")
     cache = {}
     count = 0
@@ -114,6 +148,9 @@ def verify(db, http, *, bibliography=True, numbers=True, semantic=False):
         if numbers:
             errors = number_errors(item["claim"], source)
             checks["numbers"] = {"status": "flag" if errors else "pass", "details": errors}
+        if dimensions:
+            errors = dimension_errors(item["question"], item["claim"])
+            checks["dimensions"] = {"status": "flag" if errors else "pass", "details": errors}
         if semantic:
             response = completion(
                 "semantic",

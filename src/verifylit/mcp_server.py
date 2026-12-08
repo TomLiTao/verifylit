@@ -129,9 +129,15 @@ def build_server(run_root: Path, allow_network: bool = False) -> FastMCP:
         return record
 
     @mcp.tool()
-    def verifylit_verify_number(claim: str, source_quote: str) -> dict:
-        """Check numbers, qualifiers, ranges, and units in a claim against a source quote."""
+    def verifylit_verify_number(
+        claim: str,
+        source_quote: str,
+        question: str = "",
+        expected_unit: str | None = None,
+    ) -> dict:
+        """Check lexical quantities and optional physical dimensions in a claim."""
         errors = verifier.number_errors(claim, source_quote)
+        errors += verifier.dimension_errors(question, claim, expected_unit=expected_unit)
         return {"ok": not errors, "errors": errors}
 
     @mcp.tool()
